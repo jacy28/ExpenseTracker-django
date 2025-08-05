@@ -1,0 +1,35 @@
+{% extends 'expenses/base.html' %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<p><a href="{% url 'add_expense' %}">➕ Add Expense</a></p>
+
+<h3>Total This Month: ₹{{ total }}</h3>
+
+<h3>By Category:</h3>
+<ul>
+    {% for category, amount in category_data.items %}
+        <li>{{ category }}: ₹{{ amount }}</li>
+    {% endfor %}
+</ul>
+
+<h3>All Expenses This Month:</h3>
+<table border="1">
+    <tr>
+        <th>Title</th><th>Amount</th><th>Category</th><th>Date</th><th>Actions</th>
+    </tr>
+    {% for expense in expenses %}
+    <tr>
+        <td>{{ expense.title }}</td>
+        <td>₹{{ expense.amount }}</td>
+        <td>{{ expense.category }}</td>
+        <td>{{ expense.date }}</td>
+        <td>
+            <a href="{% url 'edit_expense' expense.id %}">✏️</a>
+            <a href="{% url 'delete_expense' expense.id %}">🗑️</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
